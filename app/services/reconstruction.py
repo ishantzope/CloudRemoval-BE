@@ -1,14 +1,10 @@
 import os
-import torch
 import numpy as np
 import cv2
 from PIL import Image
 
 from app.services.image_processor import load_image, preprocess_for_model, postprocess_from_model
 from app.services.cloud_detector import detect_clouds_threshold
-from app.models.unet import UNet
-from app.models.pix2pix import Pix2PixGenerator
-from app.models.diffusion import ConditionalDiffusionUNet
 
 def histogram_matching(source: np.ndarray, template: np.ndarray, mask: np.ndarray = None) -> np.ndarray:
     """
@@ -83,6 +79,11 @@ def reconstruct_image(
     
     if weights_exist:
         try:
+            import torch
+            from app.models.unet import UNet
+            from app.models.pix2pix import Pix2PixGenerator
+            from app.models.diffusion import ConditionalDiffusionUNet
+            
             # Prepare tensor
             img_tensor = preprocess_for_model(img) # Shape: (256, 256, C)
             img_tensor = np.transpose(img_tensor, (2, 0, 1))
